@@ -97,7 +97,7 @@ create or replace function mi_grupo() returns bigint
 language sql security definer set search_path = public stable as
 $$ select grupo_id from usuarios where id = auth.uid() $$;
 
-create or replace function public.hoy_mx() returns date
+create or replace function public.hoy_local() returns date
 language sql stable security definer set search_path = ''
 as $$
   select (now() at time zone coalesce(
@@ -105,8 +105,8 @@ as $$
     'America/Mexico_City'
   ))::date
 $$;
-revoke all on function public.hoy_mx() from public;
-grant execute on function public.hoy_mx() to anon, authenticated;
+revoke all on function public.hoy_local() from public;
+grant execute on function public.hoy_local() to anon, authenticated;
 
 -- Mes que recibe la encuesta: el último día del mes ya apunta a ese mes y se
 -- mantiene hasta el penúltimo día del mes siguiente.
@@ -118,7 +118,7 @@ as $$
       then date_trunc('month', hoy)::date
     else (date_trunc('month', hoy) - interval '1 month')::date
   end
-  from (select public.hoy_mx() as hoy) t
+  from (select public.hoy_local() as hoy) t
 $$;
 
 -- ---------- Tipo de informe ----------
@@ -377,10 +377,10 @@ create policy "anciano ve su perfil" on usuarios for select using (id = auth.uid
 -- Rol 'asistencia': solo reuniones del mes actual y del anterior
 create policy "asistencia registra" on reuniones for all
   using (es_asistencia()
-         and fecha >= (date_trunc('month', hoy_mx()) - interval '1 month')::date)
+         and fecha >= (date_trunc('month', hoy_local()) - interval '1 month')::date)
   with check (es_asistencia()
-         and fecha >= (date_trunc('month', hoy_mx()) - interval '1 month')::date
-         and fecha <= hoy_mx() + 1);
+         and fecha >= (date_trunc('month', hoy_local()) - interval '1 month')::date
+         and fecha <= hoy_local() + 1);
 
 -- Los ancianos NO tienen políticas sobre grupos, publicadores ni informes:
 -- leen todo a través de tablero_mes().
@@ -858,7 +858,7 @@ grant execute on function notif_quitar(text) to authenticated;
 create or replace function recordatorios_manana(p_fecha date default null)
 returns table (user_id uuid, fecha date, cuerpo text)
 language sql security definer set search_path = public stable as $$
-with f as (select coalesce(p_fecha, public.hoy_mx() + 1) as d),
+with f as (select coalesce(p_fecha, public.hoy_local() + 1) as d),
 reun as (
   select s.semana, s.reunion, coalesce(a.visita_sc, false) as visita
   from programa_semanas s
