@@ -3,7 +3,7 @@
   "name": "Informe de servicio",
   "short_name": "Informe",
   "description": "Enviar el informe de servicio del mes",
-  "lang": "es-MX",
+  "lang": "es",
   "start_url": "/encuesta",
   "scope": "/",
   "display": "standalone",
