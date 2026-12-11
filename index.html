@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Gestión Congregacional</title>
+    <script>
+      // El ícono, el nombre y el manifest se ponen según la ruta, ANTES de que el navegador
+      // lea el manifest. Así /encuesta se agrega a la pantalla de inicio abriendo /encuesta
+      // (y no la pantalla de inicio de sesión de la app).
+      (function () {
+        var enc = location.pathname.indexOf("/encuesta") === 0;
+        var d = enc
+          ? { n: "encuesta", color: "#2b7a5b", titulo: "Informe de servicio", corto: "Informe" }
+          : { n: "app", color: "#1f3a5f", titulo: "Gestión Congregacional", corto: "Congregación" };
+        var head = document.head;
+        var meta = function (nombre, valor) {
+          var m = document.createElement("meta");
+          m.name = nombre;
+          m.content = valor;
+          head.appendChild(m);
+        };
+        var link = function (rel, href, tipo) {
+          var l = document.createElement("link");
+          l.rel = rel;
+          l.href = href;
+          if (tipo) l.type = tipo;
+          head.appendChild(l);
+        };
+        link("icon", enc ? "/icono-encuesta.svg" : "/favicon.svg", "image/svg+xml");
+        link("apple-touch-icon", "/icono-" + d.n + "-180.png");
+        link("manifest", "/manifest-" + d.n + ".webmanifest");
+        meta("theme-color", d.color);
+        meta("apple-mobile-web-app-title", d.corto);
+        document.title = d.titulo;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
