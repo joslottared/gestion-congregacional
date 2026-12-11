@@ -11,7 +11,7 @@ export const NOMBRE_TIPO: Record<Tipo, string> = {
 };
 
 export function fechaCorta(f: string) {
-  return new Date(f + "T12:00:00").toLocaleDateString("es-MX", {
+  return new Date(f + "T12:00:00").toLocaleDateString("es", {
     weekday: "long",
     day: "numeric",
     month: "short",
