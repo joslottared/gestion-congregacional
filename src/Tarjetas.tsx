@@ -47,7 +47,7 @@ function anioActual() {
   return d.getMonth() >= 8 ? d.getFullYear() + 1 : d.getFullYear();
 }
 
-// Los 12 meses (septiembre a agosto) de un año de servicio, como "2026-09-01"
+// Los 12 meses (septiembre a agosto) de un año de servicio, como "AAAA-MM-01"
 function clavesMes(anio: number) {
   return MESES.map((_, k) => `${k < 4 ? anio - 1 : anio}-${pad(k < 4 ? 9 + k : k - 3)}-01`);
 }
