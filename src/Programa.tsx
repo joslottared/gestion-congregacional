@@ -30,7 +30,7 @@ const rango = (f: string) => {
   const a = new Date(f + "T12:00:00");
   const b = new Date(a);
   b.setDate(b.getDate() + 6);
-  const mes = (d: Date) => d.toLocaleDateString("es-MX", { month: "long" });
+  const mes = (d: Date) => d.toLocaleDateString("es", { month: "long" });
   return a.getMonth() === b.getMonth()
     ? `${a.getDate()}-${b.getDate()} de ${mes(a)}`
     : `${a.getDate()} de ${mes(a)} - ${b.getDate()} de ${mes(b)}`;
