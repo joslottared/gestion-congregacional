@@ -70,10 +70,10 @@ export const seccionDe = (reunion: Reunion, seccion: string, colorSemana: string
     ? { nombre: SECCION_FIN[seccion] ?? "", color: seccion === "publica" ? colorComplementario(colorSemana) : colorSemana }
     : SECCION[seccion] ?? SECCION.general;
 
-// Parte opcional de capitán de servicio (orden 95). Puede utilizarse en cualquier reunión
-// de fin de semana si la congregación la necesita.
+// Parte opcional de capitán de servicio (orden 95), desactivada por defecto.
 export const ORDEN_CAPITAN = 95;
-export const llevaCapitan = (reunion: Reunion, _semana: string) => reunion === "fin_semana";
+export const llevaCapitan = (reunion: Reunion, _semana: string, habilitado: boolean) =>
+  reunion === "fin_semana" && habilitado;
 
 // Roles de apoyo de cada reunión: los desempeñan hermanos
 export const ROLES_APOYO: [string, string][] = [
