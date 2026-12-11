@@ -874,6 +874,7 @@ partes as (
   from reun r join programa_partes p on p.semana = r.semana and p.reunion = r.reunion
   where p.orden <> 102 and p.orden <> 90
     and not (p.orden in (101, 103) and not (r.reunion = 'fin_semana' and r.visita))
+    and (p.orden <> 95 or public.capitan_servicio_activo())
     and not (p.tipo = 'lector' and (r.reunion = 'entre_semana' or r.visita))
     and not (r.reunion = 'fin_semana' and r.visita and p.tipo = 'publico' and p.orden < 90)
     and not (r.reunion = 'entre_semana' and r.visita and p.tipo = 'estudio')  -- pasa a ser el discurso del superintendente
