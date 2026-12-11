@@ -51,4 +51,4 @@ No incluyas nunca una clave `service_role`, contraseñas, secretos de cron ni ar
 
 Cada instalación es responsabilidad de la congregación que la administra. Revisa permisos, políticas RLS, copias de seguridad y obligaciones locales de protección de datos antes de incorporar información real.
 
-**La licencia de reutilización todavía debe ser elegida por el mantenedor.** Hasta que se añada un archivo `LICENSE`, la publicación del código no concede automáticamente permisos de reutilización, modificación o redistribución.
+Este proyecto se distribuye bajo la **licencia MIT** (consulta el archivo `LICENSE`). Puedes utilizarlo, copiarlo, modificarlo y distribuir versiones propias, incluso con fines comerciales, siempre que conserves el aviso de copyright y el texto de la licencia. La licencia no cubre automáticamente contenido, marcas, publicaciones, dependencias ni materiales de terceros que mantengan sus propios derechos.
