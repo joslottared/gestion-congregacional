@@ -51,4 +51,8 @@ No incluyas nunca una clave `service_role`, contraseñas, secretos de cron ni ar
 
 Cada instalación es responsabilidad de la congregación que la administra. Revisa permisos, políticas RLS, copias de seguridad y obligaciones locales de protección de datos antes de incorporar información real.
 
-Este proyecto se distribuye bajo la **licencia MIT** (consulta el archivo `LICENSE`). Puedes utilizarlo, copiarlo, modificarlo y distribuir versiones propias, incluso con fines comerciales, siempre que conserves el aviso de copyright y el texto de la licencia. La licencia no cubre automáticamente contenido, marcas, publicaciones, dependencias ni materiales de terceros que mantengan sus propios derechos.
+Este proyecto se distribuye bajo **PolyForm Noncommercial License 1.0.0** (consulta el archivo `LICENSE`). Puedes usarlo, estudiarlo, modificarlo y compartir copias o versiones modificadas, únicamente para fines no comerciales y conforme a los términos de esa licencia. No se permite comercializar el software ni utilizarlo con fines comerciales. Toda copia o versión que compartas debe incluir el texto de la licencia o su URL y conservar el aviso de copyright indicado en `LICENSE`.
+
+Esta licencia no permite sublicenciar ni transferir los derechos concedidos. Tampoco es una licencia de código abierto aprobada por OSI. Para solicitar permisos de uso comercial, se requiere una autorización o licencia separada del titular.
+
+La licencia cubre únicamente el código y los materiales sobre los que el titular tiene derechos. No concede derechos sobre marcas, publicaciones, contenido, dependencias ni otros materiales de terceros, que pueden estar sujetos a sus propias condiciones.
