@@ -1,0 +1,119 @@
+/* Animaciones de la pantalla de gracias de la encuesta (src/animaciones). Todo va bajo .anim para no chocar
+   con los estilos de la app, y los keyframes llevan el prefijo an-. */
+.anim { position:fixed; inset:0; z-index:60; overflow:hidden; background:#fff; font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+.anim.anim-marco { position:relative; inset:auto; z-index:auto; width:340px; max-width:100%; aspect-ratio:9/17; border:10px solid #1b1f26; border-radius:38px; box-shadow:0 6px 24px rgba(0,0,0,.15); }
+.anim .anim-escena, .anim .anim-escena svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.anim .anim-pie { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; }
+.anim .anim-tarjeta { width:100%; max-width:520px; background:#fff; border-radius:22px 22px 0 0; padding:18px 18px calc(20px + env(safe-area-inset-bottom)); text-align:center; box-shadow:0 -6px 18px rgba(0,0,0,.08); transform:translateY(105%); animation: an-sube .6s cubic-bezier(.2,.8,.3,1) forwards; }
+.anim .anim-tarjeta b { display:block; color:#2b7a5b; font-size:20px; line-height:1.2; }
+.anim .anim-cita { margin:12px 0 10px; padding:10px 12px; border-radius:12px; background:#f1f7f3; color:#2f4a3e; font-size:14px; font-style:italic; line-height:1.35; }
+.anim .anim-cita span { display:block; margin-top:4px; font-style:normal; font-weight:700; font-size:13px; color:#2b7a5b; }
+.anim .anim-tarjeta p { margin:0 0 14px; color:#3b4350; font-size:15px; line-height:1.35; }
+.anim .anim-tarjeta button { font:inherit; font-weight:700; font-size:16px; width:100%; padding:12px; border:0; border-radius:12px; background:#2b7a5b; color:#fff; cursor:pointer; }
+@keyframes an-sube { to { transform:none; } }
+
+/* ---------- 1. Toc toc ---------- */
+.anim .nube { animation: an-nube 26s linear infinite; }
+.anim .nube2 { animation: an-nube 34s -10s linear infinite; }
+@keyframes an-nube { from { transform: translateX(-160px); } to { transform: translateX(420px); } }
+.anim .pareja { animation: an-llega 1.8s cubic-bezier(.3,.7,.4,1) both; }
+.anim .cuerpo { animation: an-rebote .3s ease-in-out 6 alternate both; transform-box: fill-box; }
+.anim .pierna-a { transform-origin: 50% 0; transform-box: fill-box; animation: an-pasoA .3s ease-in-out 6 alternate both; }
+.anim .pierna-b { transform-origin: 50% 0; transform-box: fill-box; animation: an-pasoB .3s ease-in-out 6 alternate both; }
+.anim .brazo-toca { transform-origin: 50% 8%; transform-box: fill-box; animation: an-alzar .35s 1.9s ease-out forwards, an-tocar .22s 2.25s ease-in-out 3 alternate forwards, an-bajar .3s 3s ease-in forwards; }
+.anim .puerta-hoja { transform-origin: 0% 50%; transform-box: fill-box; animation: an-sacude .08s 2.3s ease-in-out 6 alternate, an-abrir .9s 3.3s cubic-bezier(.3,.7,.3,1) both; }
+.anim .luz { opacity:0; animation: an-ap .8s 3.4s ease-out forwards; }
+.anim .toc { opacity:0; transform-box: fill-box; transform-origin:center; }
+.anim .toc1 { animation: an-toc .5s 2.25s ease-out forwards; } .toc2 { animation: an-toc .5s 2.5s ease-out forwards; } .toc3 { animation: an-toc .5s 2.75s ease-out forwards; }
+.anim .saludo { transform-origin: 20% 90%; transform-box: fill-box; opacity:0; animation: an-ap .4s 3.9s forwards, an-ola .4s 4s ease-in-out 4 alternate; }
+.anim .humo { opacity:0; transform-box: fill-box; transform-origin:center; animation: an-humo 3s ease-out infinite; }
+.anim .humo2 { animation-delay: 1.5s; }
+@keyframes an-llega { from { transform: translateX(-260px); } to { transform: none; } }
+@keyframes an-rebote { to { transform: translateY(-2.5px); } }
+@keyframes an-pasoA { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+@keyframes an-pasoB { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes an-alzar { to { transform: rotate(-115deg); } }
+@keyframes an-tocar { from { transform: rotate(-115deg); } to { transform: rotate(-95deg); } }
+@keyframes an-bajar { from { transform: rotate(-115deg); } to { transform: rotate(0); } }
+@keyframes an-sacude { from { transform: translateX(0); } to { transform: translateX(.8px); } }
+@keyframes an-abrir { to { transform: scaleX(.28) skewY(-6deg); } }
+@keyframes an-ap { to { opacity:1; } }
+@keyframes an-toc { 0% { opacity:0; transform: translateY(4px) scale(.6); } 40% { opacity:1; transform:none; } 100% { opacity:0; transform: translateY(-12px); } }
+@keyframes an-flota { 0% { opacity:0; transform: translateY(0) scale(.4); } 25% { opacity:1; transform: translateY(-10px) scale(1); } 100% { opacity:0; transform: translateY(-60px) scale(.9); } }
+@keyframes an-ola { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+@keyframes an-humo { 0% { opacity:0; transform: translate(0,0) scale(.6); } 30% { opacity:.6; } 100% { opacity:0; transform: translate(10px,-40px) scale(1.4); } }
+
+/* ---------- 2. Semilla ---------- */
+.anim .semilla { animation: an-cae .7s .2s cubic-bezier(.5,0,.7,.4) both; }
+.anim .tierra-hoyo { transform-origin:center; transform-box: fill-box; animation: an-hunde .4s .9s ease-out both; }
+.anim .tallo { transform-origin: 50% 100%; transform-box: fill-box; animation: an-crece 1.2s 1.2s cubic-bezier(.3,.8,.4,1) both; }
+.anim .hoja-i { transform-origin: 100% 100%; transform-box: fill-box; animation: an-hoja .6s 1.9s cubic-bezier(.3,1.6,.5,1) both; }
+.anim .hoja-d { transform-origin: 0% 100%; transform-box: fill-box; animation: an-hoja .6s 2.1s cubic-bezier(.3,1.6,.5,1) both; }
+.anim .flor { transform-origin:center; transform-box: fill-box; animation: an-abre .8s 2.5s cubic-bezier(.3,1.6,.5,1) both, an-mece 2.4s 3.3s ease-in-out infinite alternate; }
+.anim .rayos { transform-origin: center; transform-box: fill-box; animation: an-gira 18s linear infinite; }
+.anim .mariposa { opacity:0; animation: an-ap .3s 3.2s forwards, an-vuela 3.2s 3.2s ease-in-out forwards; }
+.anim .ala { transform-origin: 0% 50%; transform-box: fill-box; animation: an-aletea .18s ease-in-out infinite alternate; }
+@keyframes an-cae { from { transform: translateY(-160px); } to { transform:none; } }
+@keyframes an-hunde { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes an-crece { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes an-hoja { from { transform: scale(0) rotate(-20deg); } to { transform:none; } }
+@keyframes an-abre { from { transform: scale(0) rotate(-90deg); } to { transform:none; } }
+@keyframes an-mece { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes an-gira { to { transform: rotate(360deg); } }
+@keyframes an-vuela { 0% { transform: translate(-60px, 40px); } 50% { transform: translate(20px, -20px); } 100% { transform: translate(54px, 6px); } }
+@keyframes an-aletea { from { transform: scaleX(1); } to { transform: scaleX(.3); } }
+
+/* ---------- 3. Territorio ---------- */
+.anim .ruta-mask { stroke-dasharray: 760; stroke-dashoffset: 760; animation: an-traza 2.8s .3s ease-in-out forwards; }
+.anim .pin { opacity:0; transform-origin: 50% 100%; transform-box: fill-box; }
+.anim .p1 { animation: an-pin .5s .5s cubic-bezier(.3,1.7,.5,1) forwards; } .p2 { animation: an-pin .5s 1.1s cubic-bezier(.3,1.7,.5,1) forwards; }
+.anim .p3 { animation: an-pin .5s 1.7s cubic-bezier(.3,1.7,.5,1) forwards; } .p4 { animation: an-pin .5s 2.3s cubic-bezier(.3,1.7,.5,1) forwards; }
+.anim .p5 { animation: an-pin .5s 2.9s cubic-bezier(.3,1.7,.5,1) forwards; }
+.anim .duo { opacity:0; animation: an-ap .5s 3s forwards; }
+.anim .sello { opacity:0; transform-origin:center; transform-box: fill-box; animation: an-sello .6s 3.4s cubic-bezier(.3,1.6,.5,1) forwards; }
+.anim .chispa { opacity:0; transform-origin:center; transform-box: fill-box; }
+.anim .ch1 { animation: an-chispa .8s 3.7s ease-out forwards; } .ch2 { animation: an-chispa .8s 3.8s ease-out forwards; } .ch3 { animation: an-chispa .8s 3.9s ease-out forwards; }
+@keyframes an-traza { to { stroke-dashoffset: 0; } }
+@keyframes an-pin { from { opacity:0; transform: translateY(-14px) scale(.4); } to { opacity:1; transform:none; } }
+@keyframes an-sello { from { opacity:0; transform: scale(2.2) rotate(-18deg); } to { opacity:1; transform: rotate(-8deg); } }
+@keyframes an-chispa { 0% { opacity:0; transform: scale(.2); } 40% { opacity:1; transform: scale(1.1); } 100% { opacity:0; transform: scale(.6); } }
+
+/* ---------- 4. Escuela: tomando notas (vista de frente, en el Salón del Reino) ---------- */
+.anim .cabeza-nota { transform-origin: 50% 100%; transform-box: fill-box; animation: an-asiente 1.2s .6s ease-in-out 3 alternate both; }
+.anim .mano { animation: an-escribir .32s .6s ease-in-out 8 alternate both; }
+.anim .renglon { stroke-dasharray: 60; stroke-dashoffset: 60; }
+.anim .r1 { animation: an-escribe .55s .7s linear forwards; } .r2 { animation: an-escribe .55s 1.3s linear forwards; }
+.anim .r3 { animation: an-escribe .55s 1.9s linear forwards; } .r4 { animation: an-escribe .5s 2.5s linear forwards; }
+.anim .atento { transform-origin: 50% 100%; transform-box: fill-box; animation: an-asiente 1.4s ease-in-out infinite alternate; }
+.anim .atento2 { animation-delay: -.7s; }
+.anim .burbuja { opacity:0; transform-origin: center; transform-box: fill-box; }
+.anim .b1 { animation: an-globo .3s 2.8s cubic-bezier(.3,1.6,.5,1) forwards; } .b2 { animation: an-globo .3s 3s cubic-bezier(.3,1.6,.5,1) forwards; } .b3 { animation: an-globo .3s 3.2s cubic-bezier(.3,1.6,.5,1) forwards; }
+.anim .nube-idea { opacity:0; transform-origin: 10% 100%; transform-box: fill-box; animation: an-globo .5s 3.4s cubic-bezier(.3,1.5,.5,1) forwards; }
+.anim .duo-idea { animation: an-llega 1s 3.7s cubic-bezier(.3,.7,.4,1) both; }
+.anim .puerta-idea { transform-origin: 0% 50%; transform-box: fill-box; animation: an-abrir .7s 4.5s ease-out both; }
+@keyframes an-asiente { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes an-escribir { from { transform: translate(0,0); } to { transform: translate(8px,1px); } }
+@keyframes an-escribe { to { stroke-dashoffset: 0; } }
+@keyframes an-globo { from { opacity:0; transform: scale(.2); } to { opacity:1; transform: none; } }
+
+/* ---------- 5. Exhibidor ---------- */
+.anim .carrito { animation: an-rueda-entra 1.3s .1s cubic-bezier(.3,.7,.4,1) both; }
+.anim .rueda { transform-origin: center; transform-box: fill-box; animation: an-gira-rueda .45s .1s linear 3 both; }
+.anim .folleto { opacity:0; transform-origin: 50% 100%; transform-box: fill-box; }
+.anim .f1 { animation: an-pin .35s 1.4s cubic-bezier(.3,1.7,.5,1) forwards; } .f2 { animation: an-pin .35s 1.5s cubic-bezier(.3,1.7,.5,1) forwards; }
+.anim .f3 { animation: an-pin .35s 1.6s cubic-bezier(.3,1.7,.5,1) forwards; } .f4 { animation: an-pin .35s 1.7s cubic-bezier(.3,1.7,.5,1) forwards; }
+.anim .f5 { animation: an-pin .35s 1.8s cubic-bezier(.3,1.7,.5,1) forwards; } .f6 { animation: an-pin .35s 1.9s cubic-bezier(.3,1.7,.5,1) forwards; }
+.anim .pareja5 { animation: an-llega 1.6s .3s cubic-bezier(.3,.7,.4,1) both; }
+.anim .pasa { animation: an-pasa-entra 1.4s 2.2s cubic-bezier(.3,.7,.4,1) both; }
+.anim .tarde .cuerpo, .anim .tarde .pierna-a, .anim .tarde .pierna-b { animation-delay: 2.2s; }
+.anim .entrega { opacity:0; animation: an-entrega 1s 3.7s ease-out forwards; }
+.anim .pajaro { animation: an-vuela-p 9s linear infinite; } .pajaro2 { animation-delay: -4s; }
+@keyframes an-rueda-entra { from { transform: translateX(300px); } to { transform: none; } }
+@keyframes an-gira-rueda { to { transform: rotate(-360deg); } }
+@keyframes an-pasa-entra { from { transform: translateX(260px); } to { transform: none; } }
+@keyframes an-entrega { 0% { opacity:0; transform: translate(0,0) rotate(0); } 15% { opacity:1; } 100% { opacity:1; transform: translate(52px,-46px) rotate(-6deg); } }
+@keyframes an-vuela-p { from { transform: translateX(-60px); } to { transform: translateX(420px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim *, .anim *::before, .anim *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+}
