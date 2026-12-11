@@ -54,7 +54,7 @@ export default function Encuesta() {
     supabase.rpc("lista_publicadores").then(({ data }) => setLista(data ?? []));
     supabase.rpc("mes_informe").then(({ data }) => {
       if (data) {
-        const t = new Date(data + "T12:00:00").toLocaleDateString("es-MX", {
+        const t = new Date(data + "T12:00:00").toLocaleDateString("es", {
           month: "long",
           year: "numeric",
         });
