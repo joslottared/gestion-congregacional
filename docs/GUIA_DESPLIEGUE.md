@@ -31,6 +31,18 @@ where id = true;
 
 Cambia `America/Mexico_City` por una zona IANA apropiada para la congregación (por ejemplo, `America/Bogota`, `America/Lima` o `Europe/Madrid`). Todos los dispositivos que usen la aplicación también deben tener configurada la hora local correcta.
 
+### Parte opcional de capitán de servicio
+
+Esta parte viene desactivada por defecto para no imponer una costumbre local. Si la congregación la utiliza, habilítala:
+
+```sql
+update public.app_config
+set capitan_servicio = true
+where id = true;
+```
+
+Para desactivarla de nuevo, cambia el valor a `false`.
+
 ### Crear el primer administrador
 
 1. En Supabase, entra a **Authentication → Users → Add user**.
