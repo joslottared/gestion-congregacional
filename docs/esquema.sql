@@ -64,11 +64,25 @@ create table informe_s1 (
 -- Configuración no pública de la instalación. La zona horaria se ajusta por congregación.
 create table if not exists public.app_config (
   id boolean primary key default true check (id),
-  timezone text not null default 'America/Mexico_City'
+  timezone text not null default 'America/Mexico_City',
+  capitan_servicio boolean not null default false
 );
 insert into public.app_config (id) values (true) on conflict (id) do nothing;
 alter table public.app_config enable row level security;
 revoke all on public.app_config from public, anon, authenticated;
+
+-- La parte opcional de capitán de servicio se desactiva por defecto.
+-- El administrador puede activarla con UPDATE public.app_config.
+create or replace function public.capitan_servicio_activo() returns boolean
+language sql stable security definer set search_path = ''
+as $
+  select coalesce(
+    (select capitan_servicio from public.app_config where id = true),
+    false
+  )
+$;
+revoke all on function public.capitan_servicio_activo() from public, anon;
+grant execute on function public.capitan_servicio_activo() to authenticated;
 
 -- ---------- Funciones auxiliares ----------
 create or replace function es_admin() returns boolean
@@ -838,7 +852,7 @@ $$ delete from notif_suscripciones where endpoint = p_endpoint and user_id = aut
 revoke all on function notif_quitar(text) from public, anon;
 grant execute on function notif_quitar(text) to authenticated;
 
--- Lo que le toca mañana a cada cuenta ligada (hora de México). Mismas reglas que la pantalla:
+-- Lo que le toca mañana a cada cuenta ligada (zona horaria configurable). Mismas reglas que la pantalla:
 -- semanas canceladas no cuentan; con visita del superintendente cambian el lector y el discurso;
 -- la parte opcional de capitán puede aparecer en el programa de fin de semana. Solo la usa la función "recordatorios".
 create or replace function recordatorios_manana(p_fecha date default null)
