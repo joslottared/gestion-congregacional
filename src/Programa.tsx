@@ -47,9 +47,16 @@ export default function Programa({ soloLectura = false, soloEstaSemana = false }
   const [ajustes, setAjustes] = useState<Ajuste[]>([]);
   const [rotacion, setRotacion] = useState<Rotacion[]>([]);
   const [grupos, setGrupos] = useState<Grupo[]>([]);
+  const [capitanServicio, setCapitanServicio] = useState(false);
   const [msg, setMsg] = useState("");
   // Día habitual de cada reunión (martes y domingo si no se ha cambiado)
   const [habitual, setHabitual] = useState<Record<Reunion, number>>(DIA_HABITUAL);
+  useEffect(() => {
+    supabase.rpc("capitan_servicio_activo").then(({ data, error }) => {
+      if (!error) setCapitanServicio(Boolean(data));
+    });
+  }, []);
+
   useEffect(() => {
     supabase
       .from("programa_dias")
@@ -282,7 +289,7 @@ export default function Programa({ soloLectura = false, soloEstaSemana = false }
     if (!soloLectura && reunion === "fin_semana") {
       // canción inicial y partes de la semana de la visita del superintendente (ocultas mientras no haya visita)
       const extras = lista.flatMap((x) =>
-        [CANCION_INICIAL, ...EXTRAS_VISITA, ...(llevaCapitan(reunion, x.semana) ? [CAPITAN] : [])].map((e) => ({
+        [CANCION_INICIAL, ...EXTRAS_VISITA, ...(llevaCapitan(reunion, x.semana, capitanServicio) ? [CAPITAN] : [])].map((e) => ({
           semana: x.semana, reunion, seccion: "general", numero: null, detalle: "", requiere_ayudante: false, ...e,
         }))
       );
@@ -300,7 +307,7 @@ export default function Programa({ soloLectura = false, soloEstaSemana = false }
 
   useEffect(() => {
     cargar();
-  }, [reunion]);
+  }, [reunion, capitanServicio]);
 
   async function elegirArchivo(e: ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
