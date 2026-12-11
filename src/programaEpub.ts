@@ -191,8 +191,8 @@ function leerSemana(html: string, anioBase: number, mesBase: number): SemanaProg
 }
 
 // ---------- La Atalaya (edición de estudio) ----------
-// "2-8 DE NOVIEMBRE DE 2026", "30 DE NOVIEMBRE-6 DE DICIEMBRE DE 2026" y, cuando la semana cambia de año,
-// "28 DE DICIEMBRE DE 2026-3 DE ENERO DE 2027" (el primer mes también lleva su año)
+// Ejemplos de rangos de semanas: "2-8 DE NOVIEMBRE DE AAAA" y "30 DE NOVIEMBRE-6 DE DICIEMBRE DE AAAA".
+// Cuando la semana cambia de año, el encabezado puede indicar ambos años.
 export function fechaDeRango(t: string): string | null {
   const m = t
     .toLowerCase()
