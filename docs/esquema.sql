@@ -61,7 +61,7 @@ create table informe_s1 (
   activos_manual int check (activos_manual >= 0)
 );
 
-// Configuración no pública de la instalación. La zona horaria se ajusta por congregación.
+-- Configuración no pública de la instalación. La zona horaria se ajusta por congregación.
 create table if not exists public.app_config (
   id boolean primary key default true check (id),
   timezone text not null default 'America/Mexico_City'
@@ -85,20 +85,20 @@ $$ select grupo_id from usuarios where id = auth.uid() $$;
 
 create or replace function public.hoy_mx() returns date
 language sql stable security definer set search_path = ''
-as $
+as $$
   select (now() at time zone coalesce(
     (select timezone from public.app_config where id = true),
     'America/Mexico_City'
   ))::date
-$;
+$$;
 revoke all on function public.hoy_mx() from public;
 grant execute on function public.hoy_mx() to anon, authenticated;
 
 -- Mes que recibe la encuesta: el último día del mes ya apunta a ese mes y se
 -- mantiene hasta el penúltimo día del mes siguiente.
-create or replace function mes_informe() returns date
-language sql stable set search_path = '' as
-$
+create or replace function public.mes_informe() returns date
+language sql stable set search_path = ''
+as $$
   select case
     when extract(day from (hoy + 1)) = 1
       then date_trunc('month', hoy)::date
@@ -840,7 +840,7 @@ grant execute on function notif_quitar(text) to authenticated;
 
 -- Lo que le toca mañana a cada cuenta ligada (hora de México). Mismas reglas que la pantalla:
 -- semanas canceladas no cuentan; con visita del superintendente cambian el lector y el discurso;
--- el capitán de servicio solo hasta diciembre de 2026. Solo la usa la función "recordatorios".
+-- la parte opcional de capitán puede aparecer en el programa de fin de semana. Solo la usa la función "recordatorios".
 create or replace function recordatorios_manana(p_fecha date default null)
 returns table (user_id uuid, fecha date, cuerpo text)
 language sql security definer set search_path = public stable as $$
@@ -898,7 +898,7 @@ revoke all on function recordatorios_manana(date) from public, anon, authenticat
 alter table publicadores add column if not exists escuela_mes date;
 
 -- enviar_informe ahora devuelve "código;sexo;escuela", p. ej. "ok_regular;m;" u "ok;h;escuela".
--- El código es el de antes (ok, ok_regular, ok_auxiliar, ok_auxiliar_visita, ya_enviado, no_existe).
+-- Códigos de respuesta: ok, ok_regular, ok_auxiliar, ya_enviado y no_existe.
 create or replace function enviar_informe(p_id bigint, p_participo boolean, p_cursos integer, p_horas integer, p_aux boolean, p_comentarios text)
 returns text
 language plpgsql security definer set search_path = public as $$
