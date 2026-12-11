@@ -3,7 +3,7 @@
   "name": "Gestión Congregacional",
   "short_name": "Congrega",
   "description": "Programa, asignaciones e informes de la congregación",
-  "lang": "es-MX",
+  "lang": "es",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
