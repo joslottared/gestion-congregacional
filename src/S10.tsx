@@ -18,7 +18,7 @@ function anioServicio() {
   return h.getMonth() >= 8 ? h.getFullYear() + 1 : h.getFullYear();
 }
 const mesCorto = (m: string) =>
-  new Date(m + "T00:00:00").toLocaleDateString("es-MX", { month: "short", year: "numeric" });
+  new Date(m + "T00:00:00").toLocaleDateString("es", { month: "short", year: "numeric" });
 
 export default function S10() {
   const [anio, setAnio] = useState(anioServicio());
