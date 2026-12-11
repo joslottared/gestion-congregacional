@@ -2,7 +2,7 @@
 // La llama todos los días la tarea programada (pg_cron) con el encabezado x-secreto.
 // Busca lo que le toca mañana a cada cuenta (recordatorios_manana) y manda una notificación
 // a cada teléfono que la activó. El cifrado de Web Push está hecho con WebCrypto, sin librerías.
-import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
 // Dirección de la app: los servicios de notificaciones la usan para saber quién manda los avisos
 
