@@ -103,11 +103,11 @@ export const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sáb
 export const DIA_HABITUAL: Record<Reunion, number> = { entre_semana: 1, fin_semana: 6 };
 // "Martes 10 de noviembre"
 export const fechaConDia = (f: string) => {
-  const t = new Date(f + "T12:00:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
+  const t = new Date(f + "T12:00:00").toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 export const fechaLarga = (f: string) =>
-  new Date(f + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+  new Date(f + "T12:00:00").toLocaleDateString("es", { day: "numeric", month: "long" });
 
 // El título del discurso público se guarda en titulo_manual, sin el prefijo "Discurso público:"
 export const temaDiscurso = (p: { titulo_manual: string | null }) => (p.titulo_manual ?? "").replace(/^discurso p[uú]blico:?\s*/i, "");
