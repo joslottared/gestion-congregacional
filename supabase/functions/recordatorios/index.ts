@@ -4,9 +4,7 @@
 // a cada teléfono que la activó. El cifrado de Web Push está hecho con WebCrypto, sin librerías.
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 
-// Dirección de la app: los servicios de notificaciones la usan para saber quién manda los avisos
-
-
+// El VAPID subject se configura en cada instalación mediante el secreto VAPID_SUBJECT.
 // ===================== Web Push (RFC 8291 + VAPID) =====================
 // INICIO-WEBPUSH
 const te = new TextEncoder();
@@ -94,15 +92,16 @@ export async function enviar(
 Deno.serve(async (req) => {
   const url = Deno.env.get("SUPABASE_URL")!;
   const llaveServicio = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const sujeto = Deno.env.get("VAPID_SUBJECT");
-  if (!sujeto || !(sujeto.startsWith("mailto:") || sujeto.startsWith("https://"))) {
-    return new Response("Configura VAPID_SUBJECT como mailto: o URL HTTPS de contacto", { status: 500 });
-  }
   const db = createClient(url, llaveServicio, { auth: { persistSession: false } });
 
   const { data: cfg, error } = await db.from("notif_config").select("vapid_publica, vapid_privada, secreto_cron").eq("id", 1).maybeSingle();
   if (error || !cfg) return new Response("Falta correr el SQL de las notificaciones", { status: 500 });
   if (!cfg.secreto_cron || req.headers.get("x-secreto") !== cfg.secreto_cron) return new Response("No autorizado", { status: 401 });
+
+  const sujeto = Deno.env.get("VAPID_SUBJECT");
+  if (!sujeto || !(sujeto.startsWith("mailto:") || sujeto.startsWith("https://"))) {
+    return new Response("Configura VAPID_SUBJECT como mailto: o URL HTTPS de contacto", { status: 500 });
+  }
 
   // La primera vez se crean las llaves
   let llaves = { publica: cfg.vapid_publica as string, privada: cfg.vapid_privada as string };
