@@ -32,7 +32,7 @@ export function mesAntes(m: string) {
 
 export function etiquetaMes(m: string) {
   if (!m) return "";
-  const t = new Date(m + "-01T12:00:00").toLocaleDateString("es-MX", {
+  const t = new Date(m + "-01T12:00:00").toLocaleDateString("es", {
     month: "long",
     year: "numeric",
   });
