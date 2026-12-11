@@ -445,9 +445,9 @@ export default function Programa({ soloLectura = false, soloEstaSemana = false }
     setEdit(null);
     setMsg("");
   }
-  // Capitán de servicio de la semana (solo fin de semana y mientras aplique el arreglo)
+  // Parte opcional de capitán de servicio, si está habilitada para esta instalación.
   const capitanDe = (semana: string) =>
-    llevaCapitan(reunion, semana) ? partes.find((x) => x.semana === semana && x.orden === ORDEN_CAPITAN) ?? null : null;
+    llevaCapitan(reunion, semana, capitanServicio) ? partes.find((x) => x.semana === semana && x.orden === ORDEN_CAPITAN) ?? null : null;
   const nombrePub = (id: number | null) => {
     const x = pubs.find((y) => y.id === id);
     return x ? nombreCorto(x) : "";
