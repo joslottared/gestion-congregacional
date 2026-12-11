@@ -35,7 +35,7 @@ export default function MisAsignaciones() {
       }
       const desde = lunesDeHoy();
       const leerSemanas = (cols: string) => supabase.from("programa_semanas").select(cols).gte("semana", desde).order("semana").limit(40);
-      const [rPubs, rGrupos, rSem0, rAju, rRot, rMiGrupo, rDias, rGrupoRpc] = await Promise.all([
+      const [rPubs, rGrupos, rSem0, rAju, rRot, rMiGrupo, rDias, rGrupoRpc, rCapitan] = await Promise.all([
         supabase.rpc("programa_publicadores"),
         supabase.rpc("programa_grupos"),
         leerSemanas("semana, reunion, dia, color"),
@@ -44,6 +44,7 @@ export default function MisAsignaciones() {
         supabase.from("publicadores").select("grupo_id").eq("id", yo).maybeSingle(), // solo el administrador lee esta tabla
         supabase.from("programa_dias").select("reunion, dia"),
         supabase.rpc("mi_grupo_programa"), // grupo de la ficha ligada; sirve para cualquier rol
+        supabase.rpc("capitan_servicio_activo"),
       ]);
       const rSem = rSem0.error ? await leerSemanas("semana, reunion") : rSem0; // por si la columna dia todavía no existe
       const habitual = { ...DIA_HABITUAL };
@@ -126,7 +127,7 @@ export default function MisAsignaciones() {
           }
           for (const [rol, etiqueta] of ROLES_APOYO)
             if (apoyo.some((a) => a.semana === semana && a.reunion === reunion && a.rol === rol)) filas.push({ titulo: etiqueta, detalle: "", banda: "Acomodadores y micrófonos", color });
-          if (llevaCapitan(reunion, semana) && lista.some((p) => p.orden === ORDEN_CAPITAN && p.asignado_id === yo))
+          if (llevaCapitan(reunion, semana, Boolean(rCapitan.data)) && lista.some((p) => p.orden === ORDEN_CAPITAN && p.asignado_id === yo))
             filas.push({ titulo: "Capitán de servicio", detalle: "", banda: "Servicio del campo", color });
           if (reunion === "fin_semana" && toca("hospitalidad")) filas.push({ titulo: "Hospitalidad", detalle: "Le toca a tu grupo", banda: "", color, icono: "🏠" });
           // el aseo es por semana: se avisa en la primera reunión que queda de esa semana
